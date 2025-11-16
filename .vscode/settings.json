@@ -1,7 +1,7 @@
 {
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "css.customData": ["./vscode/tailwind.json"],
+  "css.customData": ["./.vscode/tailwind.json"],
   "typescript.tsdk": "node_modules/typescript/lib",
   "editor.tabSize": 2,
   "typescript.preferences.importModuleSpecifier": "non-relative"
