@@ -32,6 +32,7 @@ export default function UpdateUserEmailCard() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    mode: "onTouched",
     defaultValues: {
       email: "",
     },

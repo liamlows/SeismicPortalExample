@@ -46,6 +46,7 @@ export default function UpdatePasswordCard() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    mode: "onTouched",
     defaultValues: {
       currentPassword: "",
       newPassword: "",

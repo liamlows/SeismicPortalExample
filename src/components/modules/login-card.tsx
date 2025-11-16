@@ -39,6 +39,7 @@ export default function LoginCard() {
 
   const form = useForm<z.infer<typeof loginFormSchema>>({
     resolver: zodResolver(loginFormSchema),
+    mode: "onTouched",
     defaultValues: {
       email: "",
       password: "",
@@ -128,7 +129,7 @@ export default function LoginCard() {
                 <Dot />
                 <Link
                   className="text-muted-foreground hover:text-blue-500"
-                  href="/forgot"
+                  href="/forgot-password"
                 >
                   Forgot Password?
                 </Link>
