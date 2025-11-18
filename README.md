@@ -26,6 +26,7 @@ node -v # Should print "v24.11.1".
 2. Install PNPM
 
 ```bash
+# installs latest version of pnpm
 curl -fsSL https://get.pnpm.io/install.sh | sh -
 ```
 
