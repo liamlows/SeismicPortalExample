@@ -7,7 +7,6 @@ import {
   Tooltip,
   Legend,
   PieLabelRenderProps,
-  ResponsiveContainer,
 } from "recharts";
 
 import {
@@ -78,30 +77,37 @@ export default function SeismicPieChart({ className }: { className?: string }) {
           <div>An error occured while fetching data</div>
         ) : (
           <div className="w-full h-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={magnitudes}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={90}
-                  outerRadius={140}
-                  dataKey="value"
-                  paddingAngle={2}
-                  labelLine={true}
-                  label={renderLabel}
-                >
-                  {magnitudes.map((entry, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={COLORS[index % COLORS.length]}
-                    />
-                  ))}
-                </Pie>
-                <Tooltip />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
+            <PieChart
+              style={{
+                width: "100%",
+                height: "100%",
+                minWidth: "400px",
+                minHeight: "400px",
+                aspectRatio: 1,
+              }}
+              responsive
+            >
+              <Pie
+                data={magnitudes}
+                cx="50%"
+                cy="50%"
+                innerRadius={90}
+                outerRadius={140}
+                dataKey="value"
+                paddingAngle={2}
+                labelLine={true}
+                label={renderLabel}
+              >
+                {magnitudes.map((entry, index) => (
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                  />
+                ))}
+              </Pie>
+              <Tooltip />
+              <Legend />
+            </PieChart>
           </div>
         )}
       </CardContent>

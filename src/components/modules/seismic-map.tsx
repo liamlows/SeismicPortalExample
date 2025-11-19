@@ -13,7 +13,7 @@ interface MapProps {
 
 const DefaultIcon = L.icon({
   iconUrl: "/leaflet/marker-icon.png",
-  iconRetinaUrl: "/leaflet/marker-icon-2x.png",
+  iconRetinaUrl: "/leaflet/marker-icon.png",
   shadowUrl: "/leaflet/marker-shadow.png",
 });
 L.Marker.prototype.options.icon = DefaultIcon;
