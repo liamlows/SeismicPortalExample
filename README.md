@@ -78,3 +78,9 @@ pnpm build
 # run in production mode
 pnpm start
 ```
+
+To run unit tests run
+
+```bash
+pnpm test
+```
