@@ -66,6 +66,7 @@ export function DataTable<TData, TValue>({
     },
     enableMultiSort: true,
     autoResetPageIndex: false,
+    enableRowSelection: rowSelectionEnabled,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
@@ -146,10 +147,7 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <DataTablePagination
-        table={table}
-        rowSelectionEnabled={rowSelectionEnabled}
-      />
+      <DataTablePagination table={table} />
     </div>
   );
 }

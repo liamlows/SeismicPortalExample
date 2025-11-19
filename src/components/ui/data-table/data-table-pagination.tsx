@@ -17,17 +17,15 @@ import {
 
 interface DataTablePaginationProps<TData> {
   table: Table<TData>;
-  rowSelectionEnabled?: boolean;
 }
 
 export function DataTablePagination<TData>({
   table,
-  rowSelectionEnabled,
 }: DataTablePaginationProps<TData>) {
   return (
     <div className="flex items-center justify-between px-2">
       <div className="text-muted-foreground flex-1 text-sm">
-        {rowSelectionEnabled ? (
+        {table.getFilteredSelectedRowModel().rows.length > 0 ? (
           <>
             {table.getFilteredSelectedRowModel().rows.length} of{" "}
             {table.getFilteredRowModel().rows.length} row(s) selected.
@@ -55,7 +53,7 @@ export function DataTablePagination<TData>({
             </SelectContent>
           </Select>
         </div>
-        <div className="flex w-[100px] items-center justify-center text-sm font-medium">
+        <div className="flex max-w-[200px] items-center justify-center text-sm font-medium">
           Page {table.getState().pagination.pageIndex + 1} of{" "}
           {table.getPageCount()}
         </div>
